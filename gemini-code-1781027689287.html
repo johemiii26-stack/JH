@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LO3 Tricky & Advanced Exam - 10 Questions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f7f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-size: 17pt;
+        }
+        .status-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #fdf2f2;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border-left: 4px solid #e74c3c;
+        }
+        .difficulty-badge {
+            font-size: 9.5pt;
+            font-weight: bold;
+            color: #c0392b;
+        }
+        .status-text {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 11pt;
+        }
+        .question-box {
+            display: none;
+        }
+        .question-box.active {
+            display: block;
+        }
+        .question-text {
+            font-size: 12.5pt;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 18px;
+        }
+        .option-label {
+            display: block;
+            background-color: #ffffff;
+            border: 2px solid #d5dbdb;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11pt;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background-color: #f2f4f4;
+            border-color: #bdc3c7;
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+        .option-label.correct {
+            background-color: #d4efdf !important;
+            border-color: #27ae60 !important;
+            color: #196f3d;
+            font-weight: bold;
+        }
+        .option-label.incorrect {
+            background-color: #fadbd8 !important;
+            border-color: #cd6155 !important;
+            color: #78281f;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid;
+            font-size: 11pt;
+        }
+        .explanation-box.correct-style {
+            background-color: #e8f8f5;
+            border-color: #16a085;
+            color: #117864;
+        }
+        .explanation-box.incorrect-style {
+            background-color: #fdf2e9;
+            border-color: #e67e22;
+            color: #a04000;
+        }
+        .amh-text {
+            font-family: 'Nyala', sans-serif;
+            margin-top: 8px;
+            border-top: 1px dashed #bdc3c7;
+            padding-top: 8px;
+            color: #5d6d7e;
+        }
+        .nav-buttons {
+            margin-top: 25px;
+            text-align: right;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 11.5pt;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #e74c3c;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #c0392b;
+        }
+        .btn-next {
+            background-color: #2c3e50;
+        }
+        .btn-next:hover {
+            background-color: #1a252f;
+        }
+        .score-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>LO3: Starting an Enterprise (Tricky & Truncated Exam)</h1>
+    
+    <div id="quiz-ui">
+        <div class="status-container">
+            <div class="difficulty-badge">⚠️ HIGHLY TRICKY & CRITICAL TIERS</div>
+            <div class="status-text">Question <span id="idx-txt">1</span> of 10</div>
+        </div>
+        <div id="questions-container"></div>
+        <div class="nav-buttons">
+            <button id="action-btn" onclick="checkAnswer()">Submit Answer</button>
+        </div>
+    </div>
+
+    <div id="score-screen" class="score-screen">
+        <h2>Advanced Simulation Completed!</h2>
+        <p style="font-size: 26pt; font-weight: bold; color: #e74c3c;"><span id="final-score">0</span> / 10</p>
+        <p id="final-msg" style="font-size: 13pt; color: #5d6d7e; margin-bottom: 25px;"></p>
+        <button onclick="window.location.reload()">Restart Challenge</button>
+    </div>
+</div>
+
+<script>
+const quizData = [
+    {
+        q: "If an enterprise operates as a Sole Proprietorship and faces total operational bankruptcy, which of the following is legally true regarding the firm's obligations?",
+        a: ["The owner's liability is strictly limited to the initial equity contribution registered on day one.", "The state microfinance agency is mandated by law to absorb 50% of the unpaid debts.", "The creditors have the legal right to seize the owner's personal house, vehicle, and private bank savings.", "The enterprise debts are completely canceled automatically because it lacks a separate corporate identity."],
+        c: 2, // C
+        eng: "Tricky point: A sole proprietorship has no separate legal entity from its owner. This means 'Unlimited Liability' allows creditors to legal clear debts using the owner's personal properties.",
+        amh: "የሚያናውዝ ነጥብ፦ ግለሰብ ባለቤትነት (Sole Proprietorship) ከባለቤቱ የተለየ ህጋዊ ሰውነት የለውም። ስለዚህ ድርጅቱ ቢከሰር አበዳሪዎች የባለቤቱን የግል ቤትና ንብረት ወርሰው እዳቸውን የማስከፈል ሙሉ ህጋዊ መብት አላቸው።"
+    },
+    {
+        q: "In a formal business plan, why is the 'Opening Balance Sheet' drafted precisely for 'Day 1' instead of using an ongoing Monthly Income Statement?",
+        a: ["To record the preliminary Day 1 snapshot of what the enterprise owns, owes, and its net baseline equity before business transactions start.", "To register the actual net profit margins and tax obligations accumulated during the first baseline week.", "To summarize the daily cash inflows and outflows generated from early sales cycles.", "To legally certify that the startup has achieved complete technical liquidity and tax exemption."],
+        c: 0, // A
+        eng: "Tricky point: An opening balance sheet shows only the baseline foundational status (Assets, Liabilities, Equity) on the very first day BEFORE operations generate revenue or expenses.",
+        amh: "የሚያናውዝ ነጥብ፦ ጅማሮ ሚዛን (Opening Balance Sheet) የሚዘጋጀው በመጀመሪያው ቀን ሽያጭና ወጪ ከመጀመሩ በፊት ድርጅቱ ምን ንብረትና እዳ ይዞ እንደተነሳ መነሻ የሂሳብ መረጃ (Baseline) ለመመዝገብ ብቻ ነው።"
+    },
+    {
+        q: "An entrepreneur is computing the financial performance of a merchandise business. If they subtract the direct Cost of Goods Sold (COGS) from Total Sales Revenue, what metric have they achieved?",
+        a: ["Net Profit after Taxes", "Net Capital Reserve", "Gross Profit", "Working Capital Balance"],
+        c: 2, // C
+        eng: "Tricky point: Subtracting COGS from Sales yields ONLY Gross Profit. To get Net Profit, you must further subtract all other operational expenses, depreciation, and government income taxes.",
+        amh: "የሚያናውዝ ነጥብ፦ ከአጠቃላይ የሽያጭ ገቢ ላይ የእቃዎቹን ቀጥተኛ መግዣ ወጪ (COGS) ብቻ ስንቀንስ የሚቀረው ጠቅላላ ትርፍ (Gross Profit) ብቻ ነው። የተጣራ ትርፍ (Net Profit) ለማግኘት ሌሎች ወጪዎችና ታክስ መቀነስ አለባቸው።"
+    },
+    {
+        q: "Why can a startup business be completely highly profitable on its Income Statement but still collapse due to immediate insolvency or technical bankruptcy?",
+        a: ["Because the firm allocated too much money to buying short-term raw materials instead of fixed machinery.", "Because its profits are tied up in non-cash credit sales (Accounts Receivable) while it lacks actual fluid cash to pay immediate bills.", "Because the entrepreneur used Debt Financing instead of Equity Financing during the first year.", "Because the opening balance sheet assets matched the liabilities perfectly on Day 1."],
+        c: 1, // B
+        eng: "Tricky point: Profitability does not equal Liquidity. A business can register high paper profits from credit sales, but if customers haven't paid cash yet, the business will run out of cash and collapse.",
+        amh: "የሚያናውዝ ነጥብ፦ ትርፋማነት ማለት ፈሳሽ ገንዘብ መኖር ማለት አይደለም። በአካውንቲንግ እቃ በብድር ስለተሸጠ ከፍተኛ ትርፍ ሊታይ ይችላል፤ ነገር ግን ደንበኞች ፈሳሽ ገንዘቡን በፍጥነት ካልከፈሉ ድርጅቱ ወርሃዊ ወጪዎችን መክፈል አቅቶት ይዘጋል።"
+    },
+    {
+        q: "When analyzing project risk factors, which structural element represents the internal psychological fuel and resilience of the entrepreneur, rather than external market factors?",
+        a: ["Motivation and Determination", "Idea and Market Validation", "Financial and Technical Resources", "Operational Ability and Vocational Skills"],
+        c: 0, // A
+        eng: "Tricky point: While ability, resources, and market are vital project success blocks, 'Motivation and Determination' is strictly the internal psychological driving force that enables an entrepreneur to survive early failures.",
+        amh: "የሚያናውዝ ነጥብ፦ ክህሎት (Ability) እና ግብዓቶች (Resources) ውጫዊ ወይም ተግባራዊ ሲሆኑ፣ የስራ ፈጣሪው የውስጥ የስነ-ልቦና ጥንካሬ፣ ፍላጎትና ተስፋ አለመቁረጥ 'Motivation and Determination' በሚለው ክፍል ይመደባል።"
+    },
+    {
+        q: "Under standard operational business planning, what is the primary structural danger of over-estimating the 'Working Capital' requirements during the initial startup phase?",
+        a: ["The business will automatically trigger double corporate income taxation from local authorities.", "The enterprise will hold idle cash reserves that are not earning a return, decreasing overall capital efficiency.", "The business will be forced to illegally transition into a multi-member Share Company.", "The fixed assets of the firm will undergo sudden rapid physical depreciation."],
+        c: 1, // B
+        eng: "Tricky point: Working capital is for short-term daily expenses. Overestimating it means you are locking too much cash idle instead of investing it in physical growth or fixed assets.",
+        amh: "የሚያናውዝ ነጥብ፦ የስራ ማስኬጃ ካፒታልን (Working Capital) ከመጠን በላይ ማጋነን ማለት ብዙ ገንዘብ ስራ ሳይሰራ በዝምታ እንዲቀመጥ ማድረግ ነው፤ ይህ ደግሞ የካፒታሉን የማምረት ብቃት (Efficiency) ይቀንሰዋል።"
+    },
+    {
+        q: "A formal written business contract details that three owners share equal management power, but their personal assets can be targeted to resolve any partner's business mistake. What form is this?",
+        a: ["Limited Liability Company", "Private Share Corporation", "Cooperative Enterprise", "General Partnership"],
+        c: 3, // D
+        eng: "Tricky point: In a General Partnership, all partners share 'Joint and Several Unlimited Liability,' meaning one partner's operational mistake can legally cost another partner their personal property.",
+        amh: "የሚያናውዝ ነጥብ፦ በጠቅላላ ሽርክና (General Partnership) ውስጥ የአንድ ሸሪክ/አጋር ጥፋትና እዳ ሌሎቹን ሸሪኮች በግል ንብረታቸው ጭምር በህግ ተጠያቂ ያደርጋቸዋል (የጋራ ያልተገደበ እዳ)።"
+    },
+    {
+        q: "How does the accounting mechanism of 'Depreciation' directly impact a manufacturing startup's annual Cash Flow Plan?",
+        a: ["It triggers an immediate cash outflow because money must be paid to machine manufacturers yearly.", "It increases the cash balance directly by generating monthly interest revenues from banks.", "It has zero direct cash impact on the cash flow plan because depreciation is a non-cash accounting expense.", "It reduces the opening balance sheet liability reserves by 50% automatically."],
+        c: 2, // C
+        eng: "Tricky point: Depreciation reduces net profit on the income statement, but it does NOT involve any actual movement or outflow of cash. Therefore, it has zero direct cash impact on a Cash Flow Plan.",
+        amh: "የሚያናውዝ ነጥብ፦ እርጅና/ቅናሽ (Depreciation) በደብተር ላይ ትርፍን ይቀንሳል እንጂ በትክክል ከኪስ የሚወጣ ፈሳሽ ገንዘብ አይደለም። ስለዚህ በገንዘብ ፍሰት እቅድ (Cash Flow Plan) ላይ ቀጥተኛ የገንዘብ ቅናሽ አያመጣም።"
+    },
+    {
+        q: "What type of startup financing strictly requires the entrepreneur to surrender partial legal management control and future profit shares without creating a debt repayment obligation?",
+        a: ["Equity Financing", "Debt Financing", "Commercial Bank Overdraft", "Microfinance Loan Contract"],
+        c: 0, // A
+        eng: "Tricky point: Equity financing (like owner contribution or selling shares) brings capital without interest obligations, but the major tradeoff is losing sole ownership control and giving away future profit shares.",
+        amh: "የሚያናውዝ ነጥብ፦ የራስ ፋይናንስ (Equity Financing) ወለድ የለበትም፤ ነገር ግን ትልቁ መስዋዕትነት የድርጅቱን የባለቤትነት ስልጣንና የወደፊት ትርፍ ለሌሎች አሳልፎ መስጠት (Surrender control) መሆኑ ነው።"
+    },
+    {
+        q: "Which core financial metric is explicitly defined as the 'final residue value' obtained only after all operational expenses, overheads, depreciation, and government income taxes are subtracted from Gross Profit?",
+        a: ["Total Revenue Turnover", "Working Capital Surplus", "Net Profit", "Operating Cash Inflow"],
+        c: 2, // C
+        eng: "Tricky point: Net Profit is the absolute final financial remaining layer (the bottom line) after every single operating cost, expense, and tax has been completely extracted from the revenues.",
+        amh: "የሚያናውዝ ነጥብ፦ ሁሉንም አይነት ወጪዎች፣ የእርጅና ቅናሾችን እና የመንግስት ታክስ/ግብርን ከቀነስን በኋላ መጨረሻ ላይ የሚቀረው የመጨረሻው የተጣራ ንጹህ ትርፍ 'Net Profit' ይባላል።"
+    }
+];
+
+let currentIndex = 0;
+let userScore = 0;
+let answered = false;
+let selectedOptionIndex = null;
+
+function initQuiz() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = '';
+    
+    quizData.forEach((data, index) => {
+        let qBox = document.createElement('div');
+        qBox.id = `q-box-${index}`;
+        qBox.className = `question-box ${index === 0 ? 'active' : ''}`;
+        
+        let qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = `${index + 1}. ${data.q}`;
+        qBox.appendChild(qText);
+        
+        data.a.forEach((opt, optIdx) => {
+            let label = document.createElement('label');
+            label.className = 'option-label';
+            label.id = `label-${index}-${optIdx}`;
+            
+            let radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `question-${index}`;
+            radio.onclick = function() { if(!answered) selectedOptionIndex = optIdx; };
+            
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(opt));
+            qBox.appendChild(label);
+        });
+        
+        let expBox = document.createElement('div');
+        expBox.id = `exp-${index}`;
+        expBox.className = 'explanation-box';
+        expBox.innerHTML = `<strong>Critical Explanation:</strong> <div id="eng-${index}"></div><div class="amh-text" id="amh-${index}"></div>`;
+        qBox.appendChild(expBox);
+        
+        container.appendChild(qBox);
+    });
+}
+
+function checkAnswer() {
+    if (answered) {
+        goToNext();
+        return;
+    }
+    
+    if (selectedOptionIndex === null) {
+        alert("This critical question requires an answer! / እባክዎ መጀመሪያ አንድ መልስ ይምረጡ!");
+        return;
+    }
+    
+    answered = true;
+    const currentQuestion = quizData[currentIndex];
+    const isCorrect = (selectedOptionIndex === currentQuestion.c);
+    
+    document.getElementById(`label-${currentIndex}-${currentQuestion.c}`).classList.add('correct');
+    if (!isCorrect) {
+        document.getElementById(`label-${currentIndex}-${selectedOptionIndex}`).classList.add('incorrect');
+    } else {
+        userScore++;
+    }
+    
+    const expBox = document.getElementById(`exp-${currentIndex}`);
+    expBox.className = isCorrect ? "explanation-box correct-style" : "explanation-box incorrect-style";
+    document.getElementById(`eng-${currentIndex}`).innerText = currentQuestion.eng;
+    document.getElementById(`amh-${currentIndex}`).innerText = currentQuestion.amh;
+    expBox.style.display = "block";
+    
+    const btn = document.getElementById('action-btn');
+    btn.innerText = "Next Tricky Question";
+    btn.className = "btn-next";
+}
+
+function goToNext() {
+    document.getElementById(`q-box-${currentIndex}`).classList.remove('active');
+    currentIndex++;
+    answered = false;
+    selectedOptionIndex = null;
+    
+    if (currentIndex < quizData.length) {
+        document.getElementById(`q-box-${currentIndex}`).classList.add('active');
+        document.getElementById('idx-txt').innerText = currentIndex + 1;
+        const btn = document.getElementById('action-btn');
+        btn.innerText = "Submit Answer";
+        btn.className = "";
+    } else {
+        document.getElementById('quiz-ui').style.display = 'none';
+        document.getElementById('score-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = userScore;
+        
+        let msg = "";
+        if(userScore >= 8) msg = "Mastermind level! You completely bypassed all exam traps. Excellence guaranteed! / የሊቅ ደረጃ! ሁሉንም የፈተና ወጥመዶች በሚገባ አልፈዋል። ከፍተኛ ውጤት እንደሚያመጡ እርግጠኛ ነኝ!";
+        else if(userScore >= 5) msg = "Good critical analysis. Review the tricky feedback points once more. / ጥሩ የትንተና ሙከራ ነው። የሚያናውዙትን ነጥቦች ማብራሪያ በድጋሚ ያንብቡ።";
+        else msg = "Extremely dangerous zone. Re-read the Amharic translation logic immediately! / በጣም አደገኛ ክልል ላይ ነዎት። በአማርኛ የተሰጡትን ማብራሪያዎች በጥብቅ ደግመው ያጥኑ!";
+        document.getElementById('final-msg').innerText = msg;
+    }
+}
+
+window.onload = initQuiz;
+</script>
+
+</body>
+</html>
